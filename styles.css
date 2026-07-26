@@ -1,0 +1,169 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+}
+
+/* CraveHub — Premium Dark Glassmorphism */
+:root {
+  --radius: 1rem;
+
+  /* Base palette */
+  --background: oklch(0.17 0.005 60);           /* ~ #121212 */
+  --foreground: oklch(0.97 0.005 80);
+  --surface: oklch(0.22 0.008 60);              /* card base */
+  --surface-elevated: oklch(0.26 0.010 60);
+
+  --card: oklch(0.22 0.008 60);
+  --card-foreground: oklch(0.97 0.005 80);
+  --popover: oklch(0.22 0.008 60);
+  --popover-foreground: oklch(0.97 0.005 80);
+
+  /* Signature orange #FF6B35 */
+  --primary: oklch(0.71 0.19 42);
+  --primary-foreground: oklch(0.15 0.005 60);
+  --primary-glow: oklch(0.80 0.17 55);
+
+  --secondary: oklch(0.28 0.010 60);
+  --secondary-foreground: oklch(0.97 0.005 80);
+  --muted: oklch(0.25 0.008 60);
+  --muted-foreground: oklch(0.70 0.010 80);
+  --accent: oklch(0.71 0.19 42);
+  --accent-foreground: oklch(0.15 0.005 60);
+  --destructive: oklch(0.62 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.70 0.16 155);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.10);
+  --ring: oklch(0.71 0.19 42 / 0.6);
+
+  /* Design tokens */
+  --gradient-primary: linear-gradient(135deg, oklch(0.71 0.19 42), oklch(0.80 0.17 55));
+  --gradient-hero: radial-gradient(circle at 20% 20%, oklch(0.71 0.19 42 / 0.25), transparent 60%),
+                   radial-gradient(circle at 80% 60%, oklch(0.60 0.24 25 / 0.20), transparent 55%),
+                   linear-gradient(180deg, oklch(0.17 0.005 60), oklch(0.14 0.005 60));
+  --gradient-card: linear-gradient(135deg, oklch(1 0 0 / 0.06), oklch(1 0 0 / 0.02));
+  --shadow-glow: 0 20px 60px -20px oklch(0.71 0.19 42 / 0.5);
+  --shadow-elegant: 0 20px 50px -20px oklch(0 0 0 / 0.6);
+  --shadow-card: 0 8px 30px -12px oklch(0 0 0 / 0.5);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  color-scheme: dark;
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background: var(--gradient-hero);
+    background-attachment: fixed;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility glass {
+  background: linear-gradient(135deg, oklch(1 0 0 / 0.06), oklch(1 0 0 / 0.02));
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid oklch(1 0 0 / 0.08);
+}
+
+@utility glass-strong {
+  background: linear-gradient(135deg, oklch(1 0 0 / 0.10), oklch(1 0 0 / 0.04));
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid oklch(1 0 0 / 0.12);
+}
+
+@utility gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility btn-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility card-hover {
+  transition: var(--transition-smooth);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elegant);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.6s ease-out both; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: oklch(0.14 0.005 60); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, oklch(0.71 0.19 42 / 0.6), oklch(0.60 0.24 25 / 0.6));
+  border-radius: 8px;
+}
